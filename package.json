@@ -1,0 +1,17 @@
+{
+"name": "webgis-demo",
+  "version": "1.0.0",
+  "description": "Demo de WebGIS",
+  "main": "index.js",
+  "scripts": {
+    "build": "node server.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "fs": "^0.0.1-security",
+    "multer": "^1.4.5-lts.1",
+    "path": "^0.12.7"
+  }
+}

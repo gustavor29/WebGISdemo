@@ -1,0 +1,48 @@
+[build]
+  # Carpeta que Netlify debe desplegar. Si tu index.html y assets están en la raíz, usa "."
+  publish = "." 
+  # Comando para ejecutar antes de desplegar. Esto genera el catalog.json
+  # command = "npm install && npm run build"
+
+# 1. Redirecciones para el servidor de datos (servir archivos estáticos)
+
+# Netlify automáticamente sirve todos los archivos de la carpeta 'data/' 
+# en la ruta /data/... por lo que no es necesario configurarlo. 
+# Si tu app usa /tiles/, usamos una redirección.
+
+# Redirección para simular /api/capas leyendo el archivo estático
+[[redirects]]
+  from = "/api/capas"
+  to = "/data/catalog.json"
+  status = 200
+  force = true
+
+# Redirección para /api/categorias: (Opcional, mejor modificar cliente para leer /data/catalog.json)
+# Si no modificas el cliente, podrías necesitar una Netlify Function para esta ruta.
+# Si quieres solo un fallback estático (NO RECOMENDADO para JSON dinámico, úsalo con precaución):
+[[redirects]]
+  from = "/api/categorias"
+  to = "/data/categorias.json" # Necesitas generar este archivo estático también
+  status = 200
+  force = true
+
+
+# 2. Redirecciones para servir tiles (Asegurar que las rutas de los tiles funcionen)
+# Tu código usa rutas como /tiles/Creole_50k/z/x/y.png. Esto ya está cubierto 
+# si la carpeta 'data' es accesible estáticamente, ya que la ruta real es /data/Geologia/tiles/Creole_50k/...
+# Si el front-end *solo* usa /tiles/... entonces es necesario un rewrite:
+
+[[redirects]]
+  from = "/tiles/*"
+  to = "/data/Cartography/*" # Esto asume que todos tus tiles están bajo la carpeta /data/Cartography, lo cual parece ser el caso.
+  status = 200
+  force = true
+
+# 3. Deshabilitar funciones de administración (Opcional, pero recomendado)
+# Si el front-end intenta llamarlas, fallarán en el servidor,
+# pero con esta regla evitamos que busquen una función Netlify.
+[[redirects]]
+  from = "/api/guardar-archivo"
+  to = "/404"
+  status = 404
+  force = true

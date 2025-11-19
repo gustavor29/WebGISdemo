@@ -1,0 +1,906 @@
+body, html {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+#MapArea {
+    background-color: bisque;
+    /*height: 1000px;*/
+	height: 77%;
+	width: 100%;
+	/* display: block;
+	padding:0;
+	margin: 10; */
+}
+
+/*  Estilo del Botón para apagar la selección de los tiles de mapas topográficos */
+#btnDesactivarTiles {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 15px;
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+    display: none; /* Se oculta hasta que la capa índice esté activa */
+}
+#btnDesactivarTiles:hover {
+    background-color: darkred;
+}
+
+/* Estilos del Header */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.header-top, .header-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* right: 50px; */
+    width: 100%;
+    height: 50px; /* Mismo tamaño para ambas franjas */
+    gap: 30px; 
+}
+
+.header-top {
+    background-color: #FF930F;
+    position: relative;
+}
+
+.header-bottom {
+    background-color: white;
+}
+
+.header-text-top {
+    font-size: 32px;
+    color: white;
+    font-weight: bold;
+}
+
+.header-text-bottom {
+    font-size: 22px;
+    color: #FF930F;
+    font-weight: bold;
+}
+
+.header-logo-left, .header-logo-right {
+    position: absolute;
+    width: auto;
+    height: 90px;
+    top: -10px; /* Coloca los logos sobre ambas franjas */
+}
+
+.header-logo-left {
+	top: 3px;
+    left: 10px; /* Mueve el logo para compensar la posción de los botones */
+}
+
+.header-logo-right {
+	top: 3px;
+    right: 10px;
+}
+  /* Estilos generales para los controles personalizados en Leaflet */
+.leaflet-control-custom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background-color: white;
+    border: 1px solid #bb0606;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+
+.leaflet-control-custom img {
+    width: 26px;
+    height: 26px;
+}
+
+.leaflet-control-custom:hover {
+    background-color: #f0f0f0;
+}
+
+/* Estilos adicionales específicos para evitar separación y mantener consistencia */
+.leaflet-bar .leaflet-control-custom {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Estilo para el primer y último botón, para asegurar bordes redondeados */
+.leaflet-bar .leaflet-control-custom:first-child {
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-top: 1px solid #ccc;
+}
+
+.leaflet-bar .leaflet-control-custom:last-child {
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-bottom: 1px solid #ccc;
+}
+
+.polygon-vertex-icon {
+    background-color: blue;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    border: 1px solid white;
+}
+.header-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* Botones inferiores (estilo blanco) */
+.bottom-buttons .header-btn {
+    border: 2px solid #5EBBF9;
+    background-color: rgba(94, 187, 249, 0.1);
+}
+
+.bottom-buttons .header-btn img {
+    width: 22px;
+    height: 22px;
+    filter: brightness(0) invert(1);
+}
+
+/* Efectos hover */
+.header-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(94, 187, 249, 0.3);
+}
+
+/* Tooltips */
+.header-btn:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    /* z-index: 1000; */
+}
+
+/* Botón Léxico - Posición y color */
+.lexico-btn {
+    position: flex;
+    right: 50px;  /* Distancia desde la derecha (ajusta según el logo) */
+    bottom: 10px; /* Pegado a la parte inferior del header */
+    background-color: transparent;
+    border: 2px solid #27BAF9;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    /*z-index: 1;  Asegura que esté sobre otros elementos */
+}
+
+.lexico-btn img {
+    width: 30px;
+    height: 30px;
+    filter: brightness(0) invert(1); /* Ícono blanco */
+}
+
+.quienes-somos-btn {
+    position: flex;
+    right: 50px;  /* Distancia desde la derecha (ajusta según el logo) */
+    bottom: 10px; /* Pegado a la parte inferior del header */
+    background-color: transparent;
+    border: 2px solid #27BAF9;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    /*z-index: 1;  Asegura que esté sobre otros elementos */
+}
+
+.quienes-somos-btn img {
+    width: 30px;
+    height: 30px;
+    filter: brightness(0) invert(1); /* Ícono blanco */
+}
+
+/* --- Tooltip --- */
+.quienes-somos-btn:hover::after {
+    content: "Quienes Somos";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+
+.quienes-somos-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(39, 186, 249, 0.3);
+}
+
+.home-btn {
+    position: flex;
+    right: 50px;  /* Distancia desde la derecha (ajusta según el logo) */
+    bottom: 10px; /* Pegado a la parte inferior del header */
+    background-color: transparent;
+    border: 2px solid #27BAF9;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    /*z-index: 1;  Asegura que esté sobre otros elementos */
+}
+
+.home-btn img {
+    width: 30px;
+    height: 30px;
+    filter: brightness(0) invert(1); /* Ícono blanco */
+}
+
+/* --- Tooltip --- */
+.home-btn:hover::after {
+    content: "Inicio";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+
+.home-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(39, 186, 249, 0.3);
+}
+
+/* --- Tooltip --- */
+.lexico-btn:hover::after {
+    content: "Código Estratigráfico de Venezuela";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+
+.lexico-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(39, 186, 249, 0.3);
+}
+/* Botón Publicaciones - Posición y color */
+.publications-btn {
+    position: flex;
+    right: 50px;  /* Distancia desde la derecha (ajusta según el logo) */
+    bottom: 10px; /* Pegado a la parte inferior del header */
+    background-color: transparent;
+    border: 2px solid #27BAF9;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    /*z-index: 1;  Asegura que esté sobre otros elementos */
+}
+
+.publications-btn img {
+    width: 25px;
+    height: 25px;
+    filter: brightness(0) invert(1); /* Ícono blanco */
+}
+
+/* --- Tooltip --- */
+.publications-btn:hover::after {
+    content: "Biblioteca - Escuela de Geología, Minas y Geofísica";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+
+.publications-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(39, 186, 249, 0.3);
+}
+
+/* Loader */
+.iframe-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #27BAF9;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    display: none; /* Oculto inicialmente */
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Estilo para el pie de mapa */
+/* Footer del Mapa (Actualizado con Flexbox) */
+.map-footer {
+    width: 100%;
+    padding: 10px 0; /* Un poco menos de padding vertical */
+    background-color: rgba(255, 255, 255, 0.9);
+    border-top: 1px solid #e0e0e0;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+
+    /* --- INICIO: Cambios para alinear texto y logo --- */
+    display: flex; /* Activar Flexbox */
+    justify-content: center; /* Centrar los elementos horizontalmente */
+    align-items: center; /* Centrar los elementos verticalmente */
+    gap: 15px; /* Añadir un espacio entre el texto y el logo */
+    /* --- FIN: Cambios --- */
+}
+
+/* Estilo para el texto dentro del footer (si necesitas ajustarlo) */
+.map-footer .info-text {
+    margin: 0; /* Quitar márgenes por defecto del párrafo para un mejor centrado */
+    font-size: 0.9em; /* Ajustar tamaño si es necesario */
+    color: #333; /* Color de texto legible */
+}
+
+/* Estilo para el logo en el footer */
+.map-footer .footer-logo {
+    /* <<< Define la altura del logo, el ancho se ajustará automáticamente >>> */
+    height: 30px; /* Ejemplo: 30px de altura, ajusta según tu logo */
+    width: auto; /* Mantener la proporción del logo */
+    vertical-align: middle; /* Ayuda a la alineación en algunos navegadores */
+}
+
+/* ================================= */
+/* Estilos para el Control de Norte  */
+/* ================================= */
+
+.leaflet-control-north-arrow {
+    background: none;
+    box-shadow: none;
+    border: none; /* Añadir esto por si acaso otra regla lo pone */
+    border-radius: 0;
+    padding: 0;
+}
+
+/* Opcional: si la imagen de la brújula no tiene fondo transparente,
+   puedes quitar el padding y el background-color para que solo se vea la imagen */
+
+.leaflet-control-north-arrow img {
+    /* Asegurarse de que la imagen se muestre correctamente */
+    display: block;
+}
+
+.info-text {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.9rem;
+    color: #333;
+    letter-spacing: 0.5px;
+}
+
+/* h1, main.container h2,
+h3 {
+    text-align: center;
+} */
+
+#titulo-pagina h1,
+#titulo-pagina h2,
+#titulo-pagina h3 {
+    text-align: center;
+}
+
+#quienes-somos p,
+#mision p,
+#vision p,
+#contacto p {
+    text-align: justify;
+}
+
+/* ============================================ */
+/* Estilos para el Indicador de Carga (BRÚJULA) */
+/* ============================================ */
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Contenedor de la Brújula (Aplicamos la animación aquí) */
+.compass-spinner {
+    width: 60px;  /* Tamaño de la brújula */
+    height: 60px;
+    position: relative; /* Para posicionar los elementos internos */
+    margin-bottom: 20px;
+    animation: compass-spin 2s linear infinite; /* Animación de rotación */
+}
+
+/* Carcasa/Housing de la Brújula (Círculo exterior) */
+.compass-housing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 3px solid rgba(255, 255, 255, 0.7); /* Borde blanco semi-transparente */
+    border-radius: 50%;
+    box-sizing: border-box; /* Incluye el borde en el tamaño */
+}
+
+/* Aguja de la Brújula (Usamos ::before y ::after para las dos mitades) */
+.compass-needle {
+    position: absolute;
+    top: 10%; /* Dejar espacio arriba */
+    left: 50%;
+    width: 4px; /* Ancho de la aguja */
+    height: 40%; /* Mitad de la altura (ajustar con top) */
+    background-color: #ff4d4d; /* Rojo para la punta Norte */
+    transform: translateX(-50%); /* Centrar horizontalmente */
+    transform-origin: bottom center; /* Punto de rotación (base de esta mitad) */
+    border-radius: 2px 2px 0 0; /* Punta redondeada */
+    z-index: 1; /* Encima de la mitad sur */
+}
+
+.compass-needle::after {
+    content: '';
+    position: absolute;
+    bottom: 0; /* Se pega a la base de la mitad norte */
+    left: 0;
+    width: 100%;
+    height: 100%; /* Misma altura que la mitad norte */
+    background-color: #cccccc; /* Gris/Blanco para la punta Sur */
+    transform-origin: top center; /* Punto de rotación (tope de esta mitad) */
+    transform: rotate(180deg); /* La giramos para que apunte hacia abajo */
+    border-radius: 0 0 2px 2px; /* Base redondeada */
+}
+
+
+/* Puntos Cardinales (Opcional) */
+.compass-point {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: bold;
+    font-size: 0.7em;
+    z-index: 2; /* Encima de la aguja */
+}
+.compass-north { top: 2px; left: 50%; transform: translateX(-50%); }
+.compass-east  { top: 50%; right: 2px; transform: translateY(-50%); }
+.compass-south { bottom: 2px; left: 50%; transform: translateX(-50%); }
+.compass-west  { top: 50%; left: 2px; transform: translateY(-50%); }
+
+
+/* Animación de rotación para el contenedor .compass-spinner */
+@keyframes compass-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Estilo del Texto (Sin cambios) */
+.loading-text {
+    color: #ffffff;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+#btnDesactivarTiles {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 15px;
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+    display: none; /* Se oculta hasta que la capa índice esté activa */
+}
+#btnDesactivarTiles:hover {
+    background-color: darkred;
+}
+
+/* ============================================ */
+/* Estilos para el Modal de Exportación         */
+/* ============================================ */
+
+.leaflet-export-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  
+  .leaflet-export-modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 300px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .leaflet-export-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .leaflet-export-modal-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+  }
+  
+  .leaflet-export-modal-close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .leaflet-export-modal-close:hover {
+    color: black;
+  }
+  
+  .leaflet-export-modal-body {
+    margin-bottom: 20px;
+  }
+  
+  .export-options label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+  }
+  
+  .leaflet-export-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  
+  .leaflet-export-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  
+  .leaflet-export-btn.confirm {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  .leaflet-export-btn.cancel {
+    background-color: #f44336;
+    color: white;
+  }
+  
+  .leaflet-export-btn:hover {
+    opacity: 0.8;
+  }
+
+/* Estilo general */
+body.page-quienes-somos {
+    background-color: #f5f7fa;
+}
+
+/* Equipo */
+.equipo-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+.equipo-miembro {
+    text-align: center;
+    max-width: 300px;
+}
+.equipo-miembro img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.team-member-card {
+    /* Estilos para la tarjeta completa, ej. borde, sombra, etc. */
+    text-align: center;
+    margin: 20px;
+}
+
+.team-member-photo-container {
+    /* Define la forma y el tamaño del MARCO de la foto */
+    width: 300px;       /* Ancho del marco */
+    height: 300px;      /* Alto del marco (igual para un círculo/cuadrado) */
+    border-radius: 1%; /* ¡Esto lo hace circular! Usa 8px para esquinas redondeadas. */
+    overflow: hidden;   /* Oculta las partes de la imagen que se desbordan */
+    margin: 0 auto 15px; /* Centrar el marco y añadir espacio debajo */
+    border: 3px solid #ccc; /* Opcional: un borde bonito */
+    background-color: #f0f0f0; /* Un color de fondo mientras carga la imagen */
+}
+
+.team-member-photo-container img {
+    /* Define cómo la IMAGEN se comporta DENTRO del marco */
+    width: 100%;       /* La imagen intenta llenar el 100% del ancho del marco */
+    height: 100%;      /* La imagen intenta llenar el 100% del alto del marco */
+    
+    /* <<< LA MAGIA ESTÁ AQUÍ >>> */
+    object-fit: cover; /* Escala y recorta la imagen para llenar el marco sin deformarse */
+
+    /* Opcional: Define qué parte de la imagen priorizar al recortar */
+    object-position: center top; /* Mantiene la parte superior de la imagen visible (bueno para cabezas) */
+}
+
+/* Servicios */
+/* Ajustar carrusel para que ocupe más ancho */
+.carousel-container {
+    /* Define cómo la IMAGEN se comporta DENTRO del marco */
+    width: 100%;       /* La imagen intenta llenar el 100% del ancho del marco */
+    height: 100%;      /* La imagen intenta llenar el 100% del alto del marco */
+    
+    /* <<< LA MAGIA ESTÁ AQUÍ >>> */
+    object-fit: cover; /* Escala y recorta la imagen para llenar el marco sin deformarse */
+
+    /* Opcional: Define qué parte de la imagen priorizar al recortar */
+    object-position: center top; /* Mantiene la parte superior de la imagen visible (bueno para cabezas) */
+}
+
+.servicios-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.servicio {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+.servicio img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.servicio h4 {
+    margin: 0 0 0.5rem 0;
+}
+.servicio p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Contenedor principal */
+.session-modal { /* Renombrado */
+    display: none;
+    position: fixed;
+    z-index: 1000; /* Asegurar que esté por encima de otros modales */
+    /* ... resto de estilos ... */
+  }
+  
+  .session-modal-content { /* Renombrado */
+    background: #fff;
+    margin: 10% auto;
+    /* ... resto de estilos ... */
+  }
+  
+  /* Botones y controles */
+  .session-btn { /* Renombrado */
+    background: #4CAF50;
+    /* ... resto de estilos ... */
+  }
+  
+  .session-cancel { /* Renombrado */
+    color: #ff4444;
+  }
+  
+  .session-close { /* Renombrado */
+    float: right;
+    cursor: pointer;
+    color: #ff4444;
+  }
+  
+  .session-input-group { /* Renombrado */
+    margin: 15px 0;
+  }
+  
+  /* Lista de sesiones (si aplica) */
+  .session-list { /* Renombrado */
+    margin-top: 20px;
+  }
+
+  /* ====================================================== */
+/*               REGLAS DE DISEÑO RESPONSIVO              */
+/* ====================================================== */
+
+/* --- Punto de Quiebre para Tabletas y Móviles (992px e inferior) --- */
+@media (max-width: 992px) {
+    
+    /* Ajustes generales del contenedor principal */
+    main.container {
+        padding-left: 15px; /* Reducir padding lateral */
+        padding-right: 15px;
+    }
+
+    /* Ajustar tamaño de encabezados principales */
+    #titulo-pagina h1 {
+        font-size: 1.8em; /* Reducir tamaño de fuente */
+        line-height: 1.2; /* Ajustar interlineado */
+    }
+    #titulo-pagina h2 {
+        font-size: 1.3em;
+    }
+
+    /* Ajustar carrusel para que ocupe más ancho */
+    .carousel-container {
+        width: 95%; /* Ocupar más espacio en pantallas medianas */
+    }
+
+    /* Header - Primera adaptación: reducir texto y logos */
+    
+    .header-text-top, .header-text-bottom {
+        font-size: 0.9em; 
+        /* margin-left: 40px; */
+    }
+
+    .header-text-top {
+        font-size: 0.9em; 
+        /* margin-left: 40px; */
+    }
+    .header-text-bottom {
+        margin-top: 85px;
+        font-size: 0.5em; 
+    }
+
+    .header-logo-left, .header-logo-right {
+        max-height: 45px; /* Reducir tamaño de logos */
+    }
+}
+
+/* --- Punto de Quiebre para Móviles (768px e inferior) --- */
+@media (max-width: 768px) {
+    
+    /* Header: Cambiar a layout vertical (apilado) */
+    .header-top, .header-bottom {
+        flex-direction: column; /* Apilar elementos verticalmente */
+        text-align: center;     /* Centrar todo */
+        gap: 10px;              /* Espacio entre elementos apilados */
+        padding: 10px 0;
+        right: 0px;
+    }
+
+    .header-bottom {
+        /* position: ; */
+        height: 20px;
+    }
+
+    /* Ocultar logo UCV repetido en el top si se desea para ahorrar espacio */
+    .header-logo-left {
+        left: 1px;
+        /* display: none; */ /* Descomenta si quieres ocultarlo */
+    }
+    .header-logo-right {
+        margin-top: 1px; /* Espacio extra */
+    }
+
+    /* Ajustar botones del header */
+    .header-bottom {
+        position: relative; /* relative Para posicionar los botones si es necesario */
+    }
+    /* .lexico-btn, .publications-btn {
+        margin-top: 10px;
+    } */
+    
+    /* Ajustes más agresivos para tipografía */
+    #titulo-pagina h1 {
+        font-size: 1.5em;
+    }
+    #titulo-pagina h2 {
+        font-size: 1.1em;
+    }
+    section h2 { /* Encabezados de sección (Misión, Visión, etc.) */
+        font-size: 1.4em;
+    }
+
+    /* Párrafos: Reducir tamaño y quitar justificado (a veces es difícil de leer en pantallas estrechas) */
+    #quienes-somos p,
+    #mision p,
+    #vision p,
+    #contacto p {
+        font-size: 0.95em;
+        text-align: left; /* Cambiar a alineado a la izquierda para mejor legibilidad móvil */
+    }
+    
+    /* Ajustes para la lista de contacto */
+    .contact-list li {
+        line-height: 1.6; /* Más espacio entre líneas */
+    }
+}

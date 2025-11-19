@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- <link rel="stylesheet" href="./dist/LinearMeasurement/src/main.css" />
+	<link rel="stylesheet" href="./dist/LinearMeasurement/src/Leaflet.LinearMeasurement.css" /> -->
+    <link rel="stylesheet" href="dist/medir_area/medir_area.css"/>
+    <link rel="stylesheet" href="dist/BoxZoom/leaflet-control-boxzoom.css" />
+    <link rel="stylesheet" href="./dist/Leaflet.NavBar/src/Leaflet.NavBar.css">
+    <!--                    Distance Measurement  -->
+    <link rel="stylesheet" href="dist/Leaflet.QgsMeasure/leaflet.qgsmeasure.css" />
+    <link rel="stylesheet" href="dist/SessionControl/L.Control.SessionControl.css" />
+<!--                             Upload vector files -->
+   <!--  <link rel="stylesheet" href="./dist/BetterFileLayer/src/leaflet.betterfilelayer.css" /> -->
+
+    <!--                    Polygon Measurement  -->
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" /> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.pm/2.2.0/leaflet.pm.css" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="dist/L.cascadeButtons/L.cascadeButtons.css">
+    <link rel="stylesheet" href="dist/Importar_capas/Importar_capas.css" />
+    <link rel="stylesheet" href="dist/Importar_capas/Importar_raster.css" />
+    <!-- CSSLayer Control Tree   --> 
+    <link rel="stylesheet" href="dist/Leaflet.Control.Layers.Tree/L.Control.Layers.Tree.css">
+    <link rel="stylesheet" href="./dist/exportar_geojson/exportar_geojson.css"/>
+    <link rel="stylesheet" href="./dist/MousePosition/L.Control.MousePosition.css"/>
+
+    <!-- Bootstrap JS (con Popper.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+             <!--Proveedores de mapas-->
+    <!-- <script src="https://unpkg.com/leaflet@latest/dist/leaflet.js"></script>  -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src='https://unpkg.com/tokml@0.4.0/tokml.js'></script>
+    <script src="https://unpkg.com/@tmcw/togeojson"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    
+    <!-- <script src="dist/leaflet-geojson-vt/leaflet-geojson-vt.js"></script>  -->
+    <!-- Layer Control Tree   -->
+    <script src="dist/Leaflet.Control.Layers.Tree/L.Control.Layers.Tree.js"></script>
+    <script src="./dist/BoxZoom/leaflet-control-boxzoom.js"></script>
+    <script src="./dist/Leaflet.NavBar/src/Leaflet.NavBar.js"></script>
+    <script src="dist/medir_area/medir_area.js"></script>
+    <script src="dist/Leaflet.QgsMeasure/leaflet.polyline.measure.js"></script>
+    <script src="dist/Leaflet.QgsMeasure/leaflet.qgsmeasure.js"></script>
+    <!--     Script para cargar Categorías y capas Fijas dinámicamente-->
+    <script src="dist/utils/utils.js"></script>
+    <!-- <script src="dist/MeasurePolygon/medirPolygon.js"></script> -->
+    <script src="dist/cargarCapas/cargarCapas.js"></script>
+    <script src="./dist/EscalaNumerica/EscalaNumerica.js"></script>
+    <!-- <script src="https://unpkg.com/shapefile@0.6.0"></script> -->
+    <!--         Libraries used for Geojson exporting       -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-editable/1.3.0/Leaflet.Editable.min.js"></script>
+    <!-- <script src="https://npmcdn.com/leaflet-editable@1.2.0/src/Leaflet.Editable.js" ></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+    <script src="./dist/exportar_geojson/exportar_geojson.js"></script>
+    <script src="./dist/MousePosition/L.Control.MousePosition.js"></script> 
+ 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.pm/2.2.0/leaflet.pm.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script> -->
+
+    <!-- <script src="https://unpkg.com/leaflet.shapefile@1.2.0/leaflet.shpfile.js"></script> -->
+    <script src="https://unpkg.com/shapefile@0.6.6/dist/shapefile.min.js"></script>
+
+    <title>== WebGIS Demo ==</title>
+	<!-- Líneas para obtener las estadísticas de Google Analytics -->
+	<!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FTBVEQQTZQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-FTBVEQQTZQ');
+    </script>
+</head>
+<body>
+    
+    <!-- Header con los colores y logos -->
+    <header class="header">
+        <div class="header-top">
+            <img src="images/demo_img.png" alt="Demo Logo" class="header-logo-left">
+            <span class="header-text-top">Company Name</span>
+            <img src="images/demo_img.png" alt="Demo Logo" class="header-logo-right">
+        </div>
+        <div class="header-bottom">
+            <span class="header-text-bottom">Department Name</span>
+            <!-- Botón Léxico -->
+            <!-- <a href="dist/Lexico/INDEX.HTML" class="lexico-btn" target="_blank" rel="noopener noreferrer" >
+                <img src="images/LEV.png" alt="Ícono Léxico">
+            </a>
+            <a href="http://bibliogeo.ing.ucv.ve/" target="_blank" class="header-btn publications-btn">
+                <img src="images/publicaciones.png" alt="Publicaciones">
+            </a>
+            
+            <a href="quienessomos.html" target="_blank" class="header-btn quienes-somos-btn">
+                <img src="images/quienessomos.png" alt="Quiénes Somos">
+            </a> -->
+        </div>
+    </header>
+    
+    <!-- <div class="top-bar">
+        <div class="logo">
+            <img src="./images/logo_ucv.png" alt="Logo"> 
+            <div class="title">GeoVisor del Laboratorio de Geomática</div>
+        </div> -->
+    </div>
+    <div id="lexicoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="iframe-loader"></div>
+            <iframe id="lexicoIframe" src="about:blank" frameborder="0" style="width:100%; height:80vh;"></iframe>
+        </div>
+    </div>
+    <div id="MapArea">
+        <button id="btnDesactivarTiles">Desactivar Tiles</button>
+        <script type="text/javascript" src="dist/LinearMeasurement/src/Leaflet.LinearMeasurement.js"></script>
+		<script src="dist/LinearMeasurement/src/main.js" ></script>
+                <!--      Script para la carga de capas WMS y WFS de Geoserver     -->
+        <!-- <script src="dist/geoserver/load_services.js"></script> -->
+    
+        <!-- <script src="dist/medir_area/medir_area.js"></script> -->
+        <!-- Script para el control de exportación de capas vectoriales en GeoJson conrenidas en un polígono -->
+        <script src="dist/exportar_geojson/exportar_geojson.js"></script>
+        <!--Importación de capas vectoriales y raster   -->
+        <!-- <script src="https://unpkg.com/shapefile@0.6.6"></script> -->
+        <script src="https://unpkg.com/shpjs@latest/dist/shp.min.js"></script>
+        <script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/geotiff"></script>
+        <script src="https://cdn.jsdelivr.net/npm/georaster/dist/georaster.browser.bundle.min.js"></script> 
+        <script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
+        <!-- <script src="dist/GuardarCapas/guardarCapas.js"></script> -->
+        <script src="dist/L.cascadeButtons/L.cascadeButtons.js"></script>
+        <script src="dist/Importar_capas/Importar_raster.js"></script>
+        <script src="dist/Importar_capas/Importar_capas.js"></script>
+        <script src="dist/Control.NorthArrow/Control.NorthArrow.js"></script>
+        
+    
+        <script src="index.js"></script>   
+    </div>
+    <!-- ============================================ -->
+    <!-- Modal para Selección de Formato de Exportación -->
+    <!-- (Inicialmente oculto con CSS)              -->
+    <!-- ============================================ -->
+    
+    <div class="map-footer">
+        <p class="info-text">Your footer descriptor</p>
+        <!-- <img src="images/logo_fonacit.png" alt="Logo FONACIT" class="footer-logo"> -->
+    </div>
+    <!-- ============================================ -->
+    <!-- Indicador de Carga para Capas Pesadas        -->
+    <!-- (Inicialmente oculto con CSS)              -->
+    <!-- ============================================ -->
+    <div id="loading-indicator-unidades" class="loading-overlay hidden">
+        <!-- <<< Inicio: Reemplazo del Spinner por Brújula >>> -->
+        <div class="compass-spinner">
+            <div class="compass-housing"></div>
+            <div class="compass-needle"></div>
+            <!-- Opcional: Puntos Cardinales (estáticos respecto a la carcasa) -->
+            <div class="compass-point compass-north">N</div>
+            <div class="compass-point compass-east">E</div>
+            <div class="compass-point compass-south">S</div>
+            <div class="compass-point compass-west">W</div>
+        </div>
+        <span class="loading-text">Cargando Unidades Geológicas...</span>
+    </div>
+    <div id="exportModal" class="leaflet-export-modal">
+        <div class="leaflet-export-modal-content">
+          <div class="leaflet-export-modal-header">
+            <h3>Layer Export</h3>
+            <span class="leaflet-export-modal-close">&times;</span>
+          </div>
+          <div class="leaflet-export-modal-body">
+            <p>Export formats:</p>
+            <div class="export-options">
+              <label>
+                <input type="checkbox" id="exportGeoJSON" checked> GeoJSON
+              </label>
+              <label>
+                <input type="checkbox" id="exportKML" checked> KML
+              </label>
+            </div>
+          </div>
+          <div class="leaflet-export-modal-footer">
+            <button id="exportCancelBtn" class="leaflet-export-btn cancel">Cancel</button>
+            <button id="exportConfirmBtn" class="leaflet-export-btn confirm">Export</button>
+          </div>
+        </div>
+    </div>
+    <!-- Modal de manejo de sesiones -->
+    <div id="sessionModal" class="session-modal">
+        <div class="session-modal-content">
+          <span class="session-close">&times;</span>
+          <h2>Manejo de Sesiones</h2>
+          <div class="session-buttons">
+            <button id="saveSessionBtn" class="session-btn session-btn-save">💾 Guardar Sesión</button>
+            <button id="restoreSessionBtn" class="session-btn session-btn-restore">🔄 Restaurar Sesión</button>
+            <button id="cancelSessionBtn" class="session-btn session-btn-cancel">✖ Cancelar</button>
+          </div>
+        </div>
+      </div>
+      
+      <script src="dist/SessionControl/sessionFileManager.js"></script>
+      <script src="dist/SessionControl/L.Control.SessionControl.js"></script>
+      
+</body>
+</html>

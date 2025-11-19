@@ -1,0 +1,67 @@
+/* Modal principal */
+.session-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.session-modal-content {
+  background: #fff;
+  margin: 10% auto;
+  padding: 15px;
+  width: 40%;
+  max-width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.session-control {
+  width: 34px;
+  height: 34px;
+}
+
+/* Botones */
+.session-buttons {
+  display: flex; /* Botones en línea */
+  gap: 5px; /* Espacio entre botones */
+  justify-content: space-between; /* Distribución uniforme */
+  margin-top: 10px;
+}
+
+.session-buttons {
+  display: flex; /* Botones en línea */
+  gap: 5px; /* Espacio entre botones */
+  justify-content: space-between; /* Distribución uniforme */
+  margin-top: 10px;
+}
+
+.session-btn-save { background-color: #4CAF50; color: white; }
+.session-btn-restore { background-color: #2196F3; color: white; }
+.session-btn-cancel { background-color: #f44336; color: white; }
+
+.session-close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.session-input-group input {
+  width: 100%;
+  padding: 6px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+
+.session-modal h2 {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #333;
+}
+#sessionName:invalid {
+  border: 1px solid #ff4444;
+}
