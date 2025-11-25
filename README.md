@@ -73,10 +73,8 @@ To run this project locally, follow these steps:
     ```
 
 4. **Configuring Apache as a Reverse Proxy**
-
 This application uses Apache as the web server and Node.js as the backend API.  
 To allow Apache to forward /api/ requests to the Node.js service, enable the required Apache proxy modules:
-
     ```bash
 	a2enmod proxy
 	a2enmod proxy_http
@@ -86,7 +84,7 @@ To allow Apache to forward /api/ requests to the Node.js service, enable the req
 If you are using XAMPP, these modules are usually already enabled.
 
 Create or edit your Apache VirtualHost configuration:
-	```bash
+```bash
 	<VirtualHost *:80>
 		ServerName localhost
 
@@ -106,11 +104,12 @@ Create or edit your Apache VirtualHost configuration:
 		ProxyPass /api/ http://localhost:3005/api/
 		ProxyPassReverse /api/ http://localhost:3005/api/
 	</VirtualHost>
-	```
+```	
+	
 Replace:
-- ```bash "/your-project-path/"``` with the folder where the application frontend is installed.
+- `'/your-project-path/' `  with the folder where the application frontend is installed.
 
-- ```bash 3005``` with the port number on which your Node.js backend is running.
+- ` 3005` with the port number on which your Node.js backend is running.
 
 ### Notes
 
