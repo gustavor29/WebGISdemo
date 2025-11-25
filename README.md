@@ -75,15 +75,12 @@ To run this project locally, follow these steps:
 4. **Configuring Apache as a Reverse Proxy**
 
 This application uses Apache as the web server and Node.js as the backend API.  
-To allow Apache to forward `/api/` requests to the Node.js service, enable the required Apache proxy modules:
+To allow Apache to forward /api/ requests to the Node.js service, enable the required Apache proxy modules:
     ```bash
 	a2enmod proxy
 	a2enmod proxy_http
 	a2enmod rewrite
     ```
-	`a2enmod proxy
-	`a2enmod proxy_http
-	`a2enmod rewrite
 	
 If you are using XAMPP, these modules are usually already enabled.
 
