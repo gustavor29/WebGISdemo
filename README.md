@@ -76,7 +76,6 @@ To run this project locally, follow these steps:
 
 This application uses Apache as the web server and Node.js as the backend API.  
 To allow Apache to forward `/api/` requests to the Node.js service, enable the required Apache proxy modules:
-
 	```bash
 	a2enmod proxy
 	a2enmod proxy_http
