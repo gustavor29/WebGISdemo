@@ -1,0 +1,11 @@
+.importar-raster-btn {
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.importar-raster-btn:hover {
+  background-color: #f0f0f0;
+}

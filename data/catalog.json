@@ -1,0 +1,44 @@
+{
+  "Cartography": {
+    "vector": [
+      {
+        "nombre": "Topographic Maps",
+        "ruta": "/data/Cartography/vector/Topographic Maps.geojson",
+        "formato": "geojson",
+        "tipo": "vector"
+      }
+    ],
+    "raster": [],
+    "tiles": []
+  },
+  "Geology": {
+    "vector": [
+      {
+        "nombre": "Faults",
+        "ruta": "/data/Geology/vector/Faults.geojson",
+        "formato": "geojson",
+        "tipo": "vector"
+      },
+      {
+        "nombre": "Geology",
+        "ruta": "/data/Geology/vector/Geology.geojson",
+        "formato": "geojson",
+        "tipo": "vector"
+      }
+    ],
+    "raster": [],
+    "tiles": []
+  },
+  "Oil Reservoir": {
+    "vector": [
+      {
+        "nombre": "Oil_Wells",
+        "ruta": "/data/Oil Reservoir/vector/Oil_Wells.geojson",
+        "formato": "geojson",
+        "tipo": "vector"
+      }
+    ],
+    "raster": [],
+    "tiles": []
+  }
+}

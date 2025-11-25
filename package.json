@@ -2,7 +2,7 @@
 "name": "webgis-demo",
   "version": "1.0.0",
   "description": "Demo de WebGIS",
-  "main": "index.js",
+  "main": "index.html",
   "scripts": {
     "build": "node server.js"
   },

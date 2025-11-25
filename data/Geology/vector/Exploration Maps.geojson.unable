@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "map_grid",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "OBJECTID": 58.0, "ID": 0, "NOMBRE": null, "HOJA": "A-4", "Shape_Leng": 3.364103005267626, "Shape_Area": 0.67977686049999797 }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 1.971585717592561, 52.1800515 ], [ 2.978585717592551, 52.1799485 ], [ 2.978585717592551, 51.5049485 ], [ 1.971585717592561, 51.5049485 ], [ 1.971585717592561, 52.1800515 ] ] ] ] } },
+{ "type": "Feature", "properties": { "OBJECTID": 60.0, "ID": 0, "NOMBRE": null, "HOJA": "B-2", "Shape_Leng": 3.3641030042676938, "Shape_Area": 0.67977686016253103 }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ -0.04241428140736, 51.5050515 ], [ 0.964585717592655, 51.5049485 ], [ 0.964585717592655, 50.8299485 ], [ -0.042414282407449, 50.8299485 ], [ -0.04241428140736, 51.5050515 ] ] ] ] } },
+{ "type": "Feature", "properties": { "OBJECTID": 61.0, "ID": 0, "NOMBRE": null, "HOJA": "B-3", "Shape_Leng": 3.36410300526757, "Shape_Area": 0.67977686049998898 }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 0.964585717592655, 51.5050515 ], [ 1.971585717592561, 51.5049485 ], [ 1.971585717592561, 50.8299485 ], [ 0.964585717592655, 50.8299485 ], [ 0.964585717592655, 51.5050515 ] ] ] ] } }
+]
+}
